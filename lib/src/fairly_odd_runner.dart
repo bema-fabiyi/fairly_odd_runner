@@ -7,15 +7,16 @@ import 'package:flame/flame.dart';
 import 'package:flame/game.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
-//as flutter;
 
 class FairlyOddRunner extends FlameGame with HasCollisionDetection {
   FairlyOddRunner()
       : super(
-            camera: CameraComponent.withFixedResolution(
-                //withFixedResolution ensures the game sticks to the set resolution
-                width: gameWidth,
-                height: gameHeight));
+          camera: CameraComponent.withFixedResolution(
+            //withFixedResolution ensures the game sticks to the set resolution
+            width: gameWidth,
+            height: gameHeight,
+          ),
+        );
 
   PlayArea playArea = PlayArea();
   OddRunner oddRunner = OddRunner();
@@ -29,12 +30,14 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
 
   @override
   Future<void> onLoad() async {
-    FlameAudio.bgm.initialize();
+    //  FlameAudio.bgm.initialize();
     await FlameAudio.audioCache.loadAll(
       [
         'bgm2.wav',
         'collision_sfx.wav',
         'jump_sfx.wav',
+        'sword_hit_sfx.wav',
+        'sword_slash_sfx.wav',
       ],
     );
     await Flame.device.fullScreen();
@@ -43,10 +46,7 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
     FlameAudio.bgm.play('bgm2.wav');
 
     world.add(playArea);
-    //  world.add(Ground(gameWidth, 100));
-
     world.add(oddRunner);
-    // overlays.add('PauseButton');
 
     _enemyTimer = Timer(4, repeat: true, onTick: () {
       world.add(Obstacle());

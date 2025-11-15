@@ -1,15 +1,38 @@
+import 'dart:developer';
+
 import 'package:fairly_odd_runner/src/components/components.dart';
 import 'package:fairly_odd_runner/src/fairly_odd_runner.dart';
 import 'package:flame/game.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 
-class MainMenu extends StatelessWidget {
+class MainMenu extends StatefulWidget {
   const MainMenu({super.key});
 
   @override
+  State<MainMenu> createState() => _MainMenuState();
+}
+
+class _MainMenuState extends State<MainMenu> {
+  @override
+  void initState() {
+    super.initState();
+    _initializeAudio();
+  }
+
+  Future<void> _initializeAudio() async {
+    try {
+      FlameAudio.bgm.initialize();
+      await FlameAudio.audioCache.load('bgm.wav');
+      FlameAudio.bgm.play('bgm.wav');
+    } catch (e) {
+      log('Audio initialization failed: $e');
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    FlameAudio.bgm.play('bgm.wav');
+    // FlameAudio.bgm.play('bgm.wav');
 
     return Scaffold(
       body: Stack(
@@ -17,7 +40,7 @@ class MainMenu extends StatelessWidget {
           Positioned.fill(
             child: Image.asset(
               'assets/images/background.png',
-              fit: BoxFit.fill,
+              fit: BoxFit.cover,
             ),
           ),
           // Align(

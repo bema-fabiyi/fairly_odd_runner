@@ -82,9 +82,7 @@ class OddRunner extends SpriteAnimationComponent
     PositionComponent other,
   ) async {
     super.onCollision(intersectionPoints, other);
-    if (other is Obstacle &&
-        // state != RunnerState.attack &&
-        other.isDead != true) {
+    if (other is Obstacle && other.isDead != true) {
       FlameAudio.play('collision_sfx.wav');
       game.pauseEngine();
       game.overlays.add(gameOver);

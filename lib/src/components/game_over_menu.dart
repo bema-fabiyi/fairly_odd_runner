@@ -36,7 +36,7 @@ class GameOver extends StatelessWidget {
                 'assets/images/main_menu.png',
               ),
               onPressed: () {
-                game.overlays.remove('PauseMenu');
+                game.overlays.remove('GameOver');
                 Navigator.pushReplacement(
                   context,
                   PageRouteBuilder(
