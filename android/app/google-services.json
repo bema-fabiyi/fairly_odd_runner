@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "513519400806",
+    "project_id": "fairly-odd-runner",
+    "storage_bucket": "fairly-odd-runner.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:513519400806:android:28482d2ce96a40fe40baa7",
+        "android_client_info": {
+          "package_name": "com.example.fairly_odd_runner"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "513519400806-esbajpffc3lekubbd2ghgchouqbv9jj2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fairly_odd_runner",
+            "certificate_hash": "6d57124442ee2ad13c582f306b796080f7b69de0"
+          }
+        },
+        {
+          "client_id": "513519400806-4af4jo8aj3bcoo76nq0i8migua5gn0mm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_9mk7K41-hXQQivQE149bra5IPg4a76g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "513519400806-4af4jo8aj3bcoo76nq0i8migua5gn0mm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "513519400806-t43ia4dblihd3r2ij0k6lf0pbdn75fqd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fairlyOddRunner"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

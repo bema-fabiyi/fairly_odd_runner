@@ -1,9 +1,9 @@
-import 'dart:developer';
+// import 'dart:developer';
 
 import 'package:fairly_odd_runner/src/components/components.dart';
 import 'package:fairly_odd_runner/src/fairly_odd_runner.dart';
 import 'package:flame/game.dart';
-import 'package:flame_audio/flame_audio.dart';
+// import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 
 class MainMenu extends StatefulWidget {
@@ -17,18 +17,18 @@ class _MainMenuState extends State<MainMenu> {
   @override
   void initState() {
     super.initState();
-    _initializeAudio();
+    // _initializeAudio();
   }
 
-  Future<void> _initializeAudio() async {
-    try {
-      FlameAudio.bgm.initialize();
-      await FlameAudio.audioCache.load('bgm.wav');
-      FlameAudio.bgm.play('bgm.wav');
-    } catch (e) {
-      log('Audio initialization failed: $e');
-    }
-  }
+  // Future<void> _initializeAudio() async {
+  //   try {
+  //     FlameAudio.bgm.initialize();
+  //     await FlameAudio.audioCache.load('bgm.wav');
+  //     FlameAudio.bgm.play('bgm.wav');
+  //   } catch (e) {
+  //     log('Audio initialization failed: $e');
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
