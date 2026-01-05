@@ -8,18 +8,14 @@ class AuthService {
   signInWithGoogle() async {
     // begin interactive sign in process
     final GoogleSignInAccount? gUser = await GoogleSignIn().signIn();
-
     if (gUser == null) return null; // user aborted sign in
-
     // obtain auth dteails from request
     final GoogleSignInAuthentication gAuth = await gUser.authentication;
-
     // create new credential for user
     final credential = GoogleAuthProvider.credential(
       accessToken: gAuth.accessToken,
       idToken: gAuth.idToken,
     );
-
     // sign in user
     return await _auth.signInWithCredential(credential);
   }

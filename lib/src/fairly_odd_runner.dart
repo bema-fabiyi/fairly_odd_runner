@@ -27,6 +27,7 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
   late Image jumpIcon;
   double score = 0;
   late TextComponent scoreText;
+  double gameSpeed = 1.0;
 
   @override
   Future<void> onLoad() async {
@@ -115,6 +116,11 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
     _enemyTimer.update(dt);
     score += 10 * dt;
     scoreText.text = score.toInt().toString();
+    // Increase speed every 100 points
+    if (score % 100 == 0 && score != 0) {
+      gameSpeed += 0.2;
+    }
+
     super.update(dt);
   }
 
