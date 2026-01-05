@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fairly_odd_runner/firestore_service.dart';
 import 'package:fairly_odd_runner/src/components/components.dart';
 import 'package:fairly_odd_runner/src/config.dart';
 import 'package:fairly_odd_runner/src/fairly_odd_runner.dart';
@@ -67,13 +68,13 @@ class OddRunner extends SpriteAnimationComponent
     final attackSpriteSheet = SpriteSheet.fromColumnsAndRows(
         image: await game.images.load('attack.png'), columns: 8, rows: 1);
 
-    _idleAnimation =
-        idleSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
+    _idleAnimation = idleSpriteSheet.createAnimation(
+        row: 0, stepTime: _animationSpeed * game.gameSpeed);
 
-    _runAnimation =
-        runSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
-    _attackAnimation =
-        attackSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
+    _runAnimation = runSpriteSheet.createAnimation(
+        row: 0, stepTime: _animationSpeed * game.gameSpeed);
+    _attackAnimation = attackSpriteSheet.createAnimation(
+        row: 0, stepTime: _animationSpeed * game.gameSpeed);
   }
 
   @override
@@ -85,6 +86,8 @@ class OddRunner extends SpriteAnimationComponent
     if (other is Obstacle && other.isDead != true) {
       FlameAudio.play('collision_sfx.wav');
       game.pauseEngine();
+      await FirestoreService().updateHighScore(game.score.toInt());
+
       game.overlays.add(gameOver);
     } else {}
   }

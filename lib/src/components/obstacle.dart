@@ -38,7 +38,7 @@ class Obstacle extends SpriteAnimationComponent
   @override
   void update(double dt) {
     super.update(dt);
-    position -= Vector2(260, 0) * dt;
+    position -= Vector2(260, 0) * game.gameSpeed * dt;
     // remove enemy once it has left the screen
     if (position.x < -game.size.x) {
       removeFromParent();
@@ -49,8 +49,8 @@ class Obstacle extends SpriteAnimationComponent
   Future<void> _loadAnimations() async {
     final runSpriteSheet = SpriteSheet.fromColumnsAndRows(
         image: await game.images.load('Mushroom-Run.png'), columns: 8, rows: 1);
-    _runAnimation =
-        runSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
+    _runAnimation = runSpriteSheet.createAnimation(
+        row: 0, stepTime: _animationSpeed * game.gameSpeed);
     final dieSpriteSheet = SpriteSheet.fromColumnsAndRows(
       image: await game.images.load('Mushroom-Die.png'),
       columns: 15,
