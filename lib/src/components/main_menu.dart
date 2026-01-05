@@ -1,9 +1,12 @@
-import 'dart:developer';
+// import 'dart:developer';
 
+import 'package:fairly_odd_runner/authentication/auth_screen.dart';
+import 'package:fairly_odd_runner/firestore_service.dart';
 import 'package:fairly_odd_runner/src/components/components.dart';
 import 'package:fairly_odd_runner/src/fairly_odd_runner.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flame/game.dart';
-import 'package:flame_audio/flame_audio.dart';
+// import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 
 class MainMenu extends StatefulWidget {
@@ -14,21 +17,28 @@ class MainMenu extends StatefulWidget {
 }
 
 class _MainMenuState extends State<MainMenu> {
+  int? highScore;
+
   @override
   void initState() {
     super.initState();
-    _initializeAudio();
+    loadHighScore();
+    // _initializeAudio();
   }
 
-  Future<void> _initializeAudio() async {
-    try {
-      FlameAudio.bgm.initialize();
-      await FlameAudio.audioCache.load('bgm.wav');
-      FlameAudio.bgm.play('bgm.wav');
-    } catch (e) {
-      log('Audio initialization failed: $e');
-    }
+  loadHighScore() async {
+    highScore = await FirestoreService().getHighScore();
+    setState(() {}); // refresh UI
   }
+  // Future<void> _initializeAudio() async {
+  //   try {
+  //     FlameAudio.bgm.initialize();
+  //     await FlameAudio.audioCache.load('bgm.wav');
+  //     FlameAudio.bgm.play('bgm.wav');
+  //   } catch (e) {
+  //     log('Audio initialization failed: $e');
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +51,39 @@ class _MainMenuState extends State<MainMenu> {
             child: Image.asset(
               'assets/images/background.png',
               fit: BoxFit.cover,
+            ),
+          ),
+          Align(
+            alignment: Alignment.topRight,
+            child: Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: TextButton.icon(
+                label: Text(
+                  'Sign Out',
+                  style: const TextStyle(
+                    fontSize: 20,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Tiny5',
+                  ),
+                ),
+                icon: Icon(
+                  Icons.logout,
+                  size: 40,
+                  color: Colors.white,
+                ),
+                iconAlignment: IconAlignment.end,
+                onPressed: () {
+                  if (FirebaseAuth.instance.currentUser == null) {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (context) => AuthScreen(),
+                      ),
+                    );
+                  }
+                  FirebaseAuth.instance.signOut();
+                },
+              ),
             ),
           ),
           // Align(
@@ -64,6 +107,18 @@ class _MainMenuState extends State<MainMenu> {
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Text(
+                    'Your High Score: $highScore',
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: 'Tiny5',
+                    ),
+                  ),
+                ),
                 Image.asset(
                   'assets/images/idle.png',
                   height: 100,

@@ -5,7 +5,7 @@ import 'package:fairly_odd_runner/src/config.dart';
 import 'package:flame/components.dart';
 import 'package:flame/flame.dart';
 import 'package:flame/game.dart';
-import 'package:flame_audio/flame_audio.dart';
+// import 'package:flame_audio/flame_audio.dart';
 import 'package:flutter/material.dart';
 
 class FairlyOddRunner extends FlameGame with HasCollisionDetection {
@@ -27,23 +27,24 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
   late Image jumpIcon;
   double score = 0;
   late TextComponent scoreText;
+  double gameSpeed = 1.0;
 
   @override
   Future<void> onLoad() async {
     //  FlameAudio.bgm.initialize();
-    await FlameAudio.audioCache.loadAll(
-      [
-        'bgm2.wav',
-        'collision_sfx.wav',
-        'jump_sfx.wav',
-        'sword_hit_sfx.wav',
-        'sword_slash_sfx.wav',
-      ],
-    );
+    // await FlameAudio.audioCache.loadAll(
+    //   [
+    //     'bgm2.wav',
+    //     'collision_sfx.wav',
+    //     'jump_sfx.wav',
+    //     'sword_hit_sfx.wav',
+    //     'sword_slash_sfx.wav',
+    //   ],
+    // );
     await Flame.device.fullScreen();
     await Flame.device.setLandscape();
     camera.viewfinder.anchor = Anchor.topLeft;
-    FlameAudio.bgm.play('bgm2.wav');
+    //  FlameAudio.bgm.play('bgm2.wav');
 
     world.add(playArea);
     world.add(oddRunner);
@@ -115,6 +116,11 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
     _enemyTimer.update(dt);
     score += 10 * dt;
     scoreText.text = score.toInt().toString();
+    // Increase speed every 100 points
+    if (score % 100 == 0 && score != 0) {
+      gameSpeed += 0.2;
+    }
+
     super.update(dt);
   }
 
