@@ -21,16 +21,17 @@ class OddRunner extends SpriteAnimationComponent
   Timer? _attackTimer;
   final String gameOver = 'GameOver';
   double gravity = 1400;
-  double jumpForce = -950; // negative because Y increases downwards
+  double jumpForce = -1150; // matches the former double-jump peak height
   double verticalVelocity = 0.0;
   late double groundY;
+  bool _canJump = true;
 
   @override
   Future<void> onLoad() async {
     super.onLoad();
     //  sprite = await game.loadSprite('idle_right.png'); /// TO LOAD A SINGLE SPRITE
     await _loadAnimations().then((_) => {animation = _runAnimation});
-    position = Vector2(gameWidth / 20, gameHeight / 1.85);
+    position = Vector2(gameWidth / 10, gameHeight / 1.85);
     groundY = position.y;
     add(
       RectangleHitbox(
@@ -49,9 +50,18 @@ class OddRunner extends SpriteAnimationComponent
     verticalVelocity += gravity * dt;
     position.y += verticalVelocity * dt;
 
+    final topBoundary = game.camera.visibleWorldRect.top;
+    if (position.y < topBoundary) {
+      position.y = topBoundary;
+      if (verticalVelocity < 0) {
+        verticalVelocity = 0;
+      }
+    }
+
     // Check landing
     if (position.y >= groundY) {
       position.y = groundY;
+      _canJump = true;
       if (state == RunnerState.jump) {
         state = RunnerState.running;
         updateAnimation();
@@ -68,13 +78,13 @@ class OddRunner extends SpriteAnimationComponent
     final attackSpriteSheet = SpriteSheet.fromColumnsAndRows(
         image: await game.images.load('attack.png'), columns: 8, rows: 1);
 
-    _idleAnimation = idleSpriteSheet.createAnimation(
-        row: 0, stepTime: _animationSpeed * game.gameSpeed);
+    _idleAnimation =
+        idleSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
 
-    _runAnimation = runSpriteSheet.createAnimation(
-        row: 0, stepTime: _animationSpeed * game.gameSpeed);
-    _attackAnimation = attackSpriteSheet.createAnimation(
-        row: 0, stepTime: _animationSpeed * game.gameSpeed);
+    _runAnimation =
+        runSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
+    _attackAnimation =
+        attackSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
   }
 
   @override
@@ -139,10 +149,19 @@ class OddRunner extends SpriteAnimationComponent
   }
 
   void jump() {
+    if (!_canJump) {
+      return;
+    }
+
+    _canJump = false;
     state = RunnerState.jump;
     updateAnimation();
     FlameAudio.play('jump_sfx.wav');
 
     verticalVelocity = jumpForce;
+  }
+
+  void resetJumpAvailability() {
+    _canJump = true;
   }
 }

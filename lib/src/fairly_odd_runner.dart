@@ -1,33 +1,46 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 import 'package:fairly_odd_runner/src/components/components.dart';
 import 'package:fairly_odd_runner/src/config.dart';
 import 'package:flame/components.dart';
 import 'package:flame/flame.dart';
 import 'package:flame/game.dart';
 // import 'package:flame_audio/flame_audio.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 class FairlyOddRunner extends FlameGame with HasCollisionDetection {
-  FairlyOddRunner()
-      : super(
-          camera: CameraComponent.withFixedResolution(
-            //withFixedResolution ensures the game sticks to the set resolution
-            width: gameWidth,
-            height: gameHeight,
-          ),
-        );
+  static const double _initialGameSpeed = 1;
+  static const double _gameSpeedIncrease = 0.15;
+  static const double _maximumGameSpeed = 2.5;
+  static const double _baseObstacleSpawnInterval = 4;
+  static const int _gameSpeedMilestone = 500;
+
+  FairlyOddRunner() : super(camera: CameraComponent());
 
   PlayArea playArea = PlayArea();
   OddRunner oddRunner = OddRunner();
 
   Obstacle mushroom = Obstacle();
   late Timer _enemyTimer;
-  late Image attackIcon;
-  late Image jumpIcon;
   double score = 0;
   late TextComponent scoreText;
-  double gameSpeed = 1.0;
+  double gameSpeed = _initialGameSpeed;
+  int _nextGameSpeedMilestone = _gameSpeedMilestone;
+
+  Vector2 get visibleWorldSize {
+    if (canvasSize.y <= 0) {
+      return Vector2(gameWidth, gameHeight);
+    }
+    return Vector2(canvasSize.x * gameHeight / canvasSize.y, gameHeight);
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    if (size.x > 0 && size.y > 0) {
+      camera.viewfinder.visibleGameSize =
+          Vector2(size.x * gameHeight / size.y, gameHeight);
+    }
+  }
 
   @override
   Future<void> onLoad() async {
@@ -49,43 +62,46 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
     world.add(playArea);
     world.add(oddRunner);
 
-    _enemyTimer = Timer(4, repeat: true, onTick: () {
+    _enemyTimer = Timer(_baseObstacleSpawnInterval, repeat: true, onTick: () {
       world.add(Obstacle());
     });
     _enemyTimer.start();
-    ui.Image jumpIcon = await images.load('jumpButton.png');
-    ui.Image attackIcon = await images.load('attackButton.png');
-    ui.Image pauseIcon = await images.load('pause.png');
+    final uiScale = canvasSize.y / gameHeight;
+    final jumpIcon = await images.load('jumpButton.png');
+    final attackIcon = await images.load('attackButton.png');
+    final pauseIcon = await images.load('pause.png');
 
     camera.viewport.add(
       Button(
-        position: Vector2(gameWidth / 18, gameHeight / 2),
+        position: Vector2(canvasSize.x / 15, canvasSize.y / 2),
         onPressed: () {
           if (!paused) {
             oddRunner.jump();
           }
         },
-        buttonSize: 370,
+        buttonSize: 200 * uiScale,
+        iconScale: 1.66,
         iconSprite: Sprite(jumpIcon),
       )..priority = 10,
     );
 
     camera.viewport.add(
       Button(
-        position: Vector2(gameWidth / 15, 850),
+        position: Vector2(canvasSize.x / 15, 850 * uiScale),
         onPressed: () {
           if (!paused) {
             oddRunner.attack();
           }
         },
+        buttonSize: 200 * uiScale,
         iconSprite: Sprite(attackIcon),
       ),
     );
 
     final pauseButton = Button(
       buttonAnchor: Anchor.topLeft,
-      position: Vector2(gameWidth / 100, 10),
-      buttonSize: 100,
+      position: Vector2(canvasSize.x / 30, 42 * uiScale),
+      buttonSize: 110 * uiScale,
       onPressed: () {
         if (!paused) {
           pauseEngine();
@@ -98,10 +114,10 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
 
     scoreText = TextComponent(
       text: score.toString(),
-      position: Vector2(gameWidth / 2, 10),
+      position: Vector2(canvasSize.x / 2, 42 * uiScale),
       textRenderer: TextPaint(
-        style: const TextStyle(
-          fontSize: 100,
+        style: TextStyle(
+          fontSize: 100 * uiScale,
           // fontWeight: FontWeight.bold,
           fontFamily: 'Tiny5',
         ),
@@ -113,15 +129,17 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
 
   @override
   void update(double dt) {
-    _enemyTimer.update(dt);
     score += 10 * dt;
     scoreText.text = score.toInt().toString();
-    // Increase speed every 100 points
-    if (score % 100 == 0 && score != 0) {
-      gameSpeed += 0.2;
+    while (score >= _nextGameSpeedMilestone) {
+      gameSpeed = (gameSpeed + _gameSpeedIncrease)
+          .clamp(_initialGameSpeed, _maximumGameSpeed);
+      _nextGameSpeedMilestone += _gameSpeedMilestone;
     }
 
-    super.update(dt);
+    final gameDt = dt * gameSpeed;
+    _enemyTimer.update(gameDt);
+    super.update(gameDt);
   }
 
   @override
@@ -153,9 +171,13 @@ class FairlyOddRunner extends FlameGame with HasCollisionDetection {
 
   void reset() {
     score = 0;
+    gameSpeed = _initialGameSpeed;
+    _nextGameSpeedMilestone = _gameSpeedMilestone;
     oddRunner.state = RunnerState.running;
-    oddRunner.groundY =
-        gameHeight / 1.85; // set runner back to original position if in mid air
+    oddRunner.groundY = gameHeight / 1.85;
+    oddRunner.position.y = oddRunner.groundY;
+    oddRunner.verticalVelocity = 0;
+    oddRunner.resetJumpAvailability();
     oddRunner
         .updateAnimation(); // update animation after setting state to running
     _enemyTimer.reset();

@@ -19,7 +19,7 @@ class CustomDialog extends StatelessWidget {
   final void Function() onOption2;
 
   final TextStyle _textStyle = const TextStyle(
-    fontSize: 40,
+    fontSize: 25,
     color: Colors.white,
     fontWeight: FontWeight.bold,
     fontFamily: 'Tiny5',
@@ -47,7 +47,7 @@ class CustomDialog extends StatelessWidget {
           const SizedBox(height: 15),
           Text(
             content,
-            style: _textStyle.copyWith(fontSize: 25),
+            style: _textStyle,
           ),
           const Spacer(),
           Row(
@@ -57,15 +57,18 @@ class CustomDialog extends StatelessWidget {
                 onPressed: onOption1,
                 child: Text(
                   option1,
-                  style: _textStyle.copyWith(fontSize: 20),
+                  style: _textStyle,
                 ),
               ),
-              const SizedBox(width: 80),
+              const SizedBox(width: 40),
+              // TODO  const VerticalDivider(width: 5, thickness: 3,color: Colors.white,),
+              const SizedBox(width: 40),
+
               TextButton(
                 onPressed: onOption2,
                 child: Text(
                   option2,
-                  style: _textStyle.copyWith(fontSize: 20),
+                  style: _textStyle,
                 ),
               ),
             ],

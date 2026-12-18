@@ -5,8 +5,13 @@ import 'package:flame/components.dart';
 import 'package:flame/parallax.dart';
 
 class PlayArea extends ParallaxComponent<FairlyOddRunner> {
+  PlayArea() {
+    isFullscreen = false;
+  }
+
   @override
   Future<void> onLoad() async {
+    size.setFrom(game.visibleWorldSize);
     parallax = await game.loadParallax(
       [
         ParallaxImageData('clouds_1.png'),
@@ -23,5 +28,15 @@ class PlayArea extends ParallaxComponent<FairlyOddRunner> {
       baseVelocity: Vector2(5, 0),
       velocityMultiplierDelta: Vector2(1.8, 1.0),
     );
+  }
+
+  @override
+  void onGameResize(Vector2 size) {
+    super.onGameResize(size);
+    if (size.y <= 0) {
+      return;
+    }
+    this.size.setFrom(game.visibleWorldSize);
+    parallax?.resize(this.size);
   }
 }

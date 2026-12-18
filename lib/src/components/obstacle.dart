@@ -21,10 +21,7 @@ class Obstacle extends SpriteAnimationComponent
     super.onLoad();
 
     await _loadAnimations().then((_) => {animation = _runAnimation});
-    position = Vector2(game.size.x / 1, 650
-        // position = Vector2(gameWidth / 1, 600
-        // gameHeight / 2
-        );
+    position = Vector2(game.visibleWorldSize.x, 650);
     add(
       RectangleHitbox(
         size: Vector2(70, 130),
@@ -38,9 +35,9 @@ class Obstacle extends SpriteAnimationComponent
   @override
   void update(double dt) {
     super.update(dt);
-    position -= Vector2(260, 0) * game.gameSpeed * dt;
+    position -= Vector2(260, 0) * dt;
     // remove enemy once it has left the screen
-    if (position.x < -game.size.x) {
+    if (position.x < -game.visibleWorldSize.x) {
       removeFromParent();
       log('mushroom removed');
     }
@@ -49,8 +46,8 @@ class Obstacle extends SpriteAnimationComponent
   Future<void> _loadAnimations() async {
     final runSpriteSheet = SpriteSheet.fromColumnsAndRows(
         image: await game.images.load('Mushroom-Run.png'), columns: 8, rows: 1);
-    _runAnimation = runSpriteSheet.createAnimation(
-        row: 0, stepTime: _animationSpeed * game.gameSpeed);
+    _runAnimation =
+        runSpriteSheet.createAnimation(row: 0, stepTime: _animationSpeed);
     final dieSpriteSheet = SpriteSheet.fromColumnsAndRows(
       image: await game.images.load('Mushroom-Die.png'),
       columns: 15,

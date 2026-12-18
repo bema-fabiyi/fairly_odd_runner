@@ -96,57 +96,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                           );
                         },
-                      )
-                          // Container(
-                          //   height: 300,
-                          //   width: 500,
-                          //   padding: EdgeInsets.all(20),
-                          //   decoration: BoxDecoration(
-                          //     color: Colors.brown,
-                          //     borderRadius: BorderRadius.circular(20),
-                          //   ),
-                          //   child: Column(
-                          //     mainAxisSize: MainAxisSize.min,
-                          //     crossAxisAlignment: CrossAxisAlignment.center,
-                          //     mainAxisAlignment: MainAxisAlignment.center,
-                          //     children: [
-                          //       Text(
-                          //         'Continue without an account?',
-                          //         style: _textStyle.copyWith(fontSize: 35),
-                          //       ),
-                          //       Text(
-                          //         'Are you sure you want to continue without an account?\nYour progress will not be saved.',
-                          //         style: _textStyle.copyWith(fontSize: 25),
-                          //       ),
-                          //       const SizedBox(height: 20),
-                          //       Row(
-                          //         mainAxisAlignment: MainAxisAlignment.center,
-                          //         children: [
-                          //           TextButton(
-                          //             onPressed: () =>
-                          //                 Navigator.of(context).pop(),
-                          //             child: Text(
-                          //               'Cancel',
-                          //               style: _textStyle.copyWith(fontSize: 20),
-                          //             ),
-                          //           ),
-                          //           const SizedBox(width: 80),
-                          //           TextButton(
-                          //             onPressed: () {
-                          //               Navigator.of(context).pop();
-                          //               // Proceed without account logic
-                          //             },
-                          //             child: Text(
-                          //               'Continue',
-                          //               style: _textStyle.copyWith(fontSize: 20),
-                          //             ),
-                          //           ),
-                          //         ],
-                          //       )
-                          //     ],
-                          //   ),
-                          // ),
-                          ),
+                      )),
                     );
                   },
                   child: Text(
@@ -166,3 +116,53 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 }
+
+// Container(
+//   height: 300,
+//   width: 500,
+//   padding: EdgeInsets.all(20),
+//   decoration: BoxDecoration(
+//     color: Colors.brown,
+//     borderRadius: BorderRadius.circular(20),
+//   ),
+//   child: Column(
+//     mainAxisSize: MainAxisSize.min,
+//     crossAxisAlignment: CrossAxisAlignment.center,
+//     mainAxisAlignment: MainAxisAlignment.center,
+//     children: [
+//       Text(
+//         'Continue without an account?',
+//         style: _textStyle.copyWith(fontSize: 35),
+//       ),
+//       Text(
+//         'Are you sure you want to continue without an account?\nYour progress will not be saved.',
+//         style: _textStyle.copyWith(fontSize: 25),
+//       ),
+//       const SizedBox(height: 20),
+//       Row(
+//         mainAxisAlignment: MainAxisAlignment.center,
+//         children: [
+//           TextButton(
+//             onPressed: () =>
+//                 Navigator.of(context).pop(),
+//             child: Text(
+//               'Cancel',
+//               style: _textStyle.copyWith(fontSize: 20),
+//             ),
+//           ),
+//           const SizedBox(width: 80),
+//           TextButton(
+//             onPressed: () {
+//               Navigator.of(context).pop();
+//               // Proceed without account logic
+//             },
+//             child: Text(
+//               'Continue',
+//               style: _textStyle.copyWith(fontSize: 20),
+//             ),
+//           ),
+//         ],
+//       )
+//     ],
+//   ),
+// ),
