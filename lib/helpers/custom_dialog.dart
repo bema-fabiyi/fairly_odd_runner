@@ -60,10 +60,15 @@ class CustomDialog extends StatelessWidget {
                   style: _textStyle,
                 ),
               ),
-              const SizedBox(width: 40),
-              // TODO  const VerticalDivider(width: 5, thickness: 3,color: Colors.white,),
-              const SizedBox(width: 40),
-
+              const SizedBox(width: 15),
+              const SizedBox(
+                height: 25,
+                child: VerticalDivider(
+                  //thickness: 3,
+                  color: Colors.white54,
+                ),
+              ),
+              const SizedBox(width: 15),
               TextButton(
                 onPressed: onOption2,
                 child: Text(

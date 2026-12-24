@@ -17,7 +17,7 @@ class MainMenu extends StatefulWidget {
 }
 
 class _MainMenuState extends State<MainMenu> {
-  int? highScore;
+  String highScore = '';
 
   @override
   void initState() {
@@ -26,9 +26,12 @@ class _MainMenuState extends State<MainMenu> {
     // _initializeAudio();
   }
 
-  loadHighScore() async {
-    highScore = await FirestoreService().getHighScore();
-    setState(() {}); // refresh UI
+  Future<void> loadHighScore() async {
+    final score = await FirestoreService().getHighScore();
+    if (!mounted) return;
+    setState(() {
+      highScore = score?.toString() ?? '';
+    });
   }
   // Future<void> _initializeAudio() async {
   //   try {
