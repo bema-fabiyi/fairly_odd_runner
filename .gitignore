@@ -2,6 +2,9 @@
 **/google-services.json
 **/GoogleService-Info.plist
 lib/firebase_options.dart
+**/key.properties
+**/*.jks
+
 
 # Local configuration
 android/local.properties
